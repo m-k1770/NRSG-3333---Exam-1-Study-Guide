@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NRSG 3333 - Exam 1 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FA;
+  --bg-alt:#EBEEF3;
+  --card:#FFFFFF;
+  --ink:#1C2333;
+  --ink-soft:#525B6E;
+  --ink-faint:#8991A3;
+  --line:#E1E5EC;
+
+  --primary:#25335C;      /* deep indigo navy - headers, brand */
+  --primary-dark:#161E3B;
+  --primary-pale:#E7EAF3;
+
+  --gold:#7C58D1;         /* violet - checkpoint / interactive accent */
+  --gold-dark:#5E3FAE;
+  --gold-pale:#EFE9FB;
+
+  --red:#C2402F;          /* critical */
+  --red-pale:#FBE5E1;
+
+  --amber:#B9821A;        /* caution */
+  --amber-pale:#FAF0DB;
+
+  --blue:#2C74B3;         /* info */
+  --blue-pale:#E4EFF8;
+
+  --green:#2E8F5C;        /* tip / reassurance */
+  --green-pale:#E3F3EA;
+
+  --teal:#1E8A99;         /* flash cards theme */
+  --teal-pale:#DFF1F3;
+
+  /* per-tab theme colors */
+  --t-mod1:#7C58D1;
+  --t-mod2:#2C74B3;
+  --t-mod3:#9B4FBD;
+  --t-drugs:#C23B6E;
+  --t-priority:#C2402F;
+  --t-flash:#1E8A99;
+
+  --t-mod3-pale:#F2E7F7;
+  --t-drugs-pale:#FBE6ED;
+
+  --sidebar-w:246px;
+
+  --radius:14px;
+  --shadow: 0 2px 10px rgba(28,35,51,0.07), 0 1px 2px rgba(28,35,51,0.06);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Source Serif 4',serif;
+  color:var(--primary-dark);
+  margin:0 0 .4em 0;
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+.mono{font-family:'IBM Plex Mono',monospace;}
+a{color:var(--primary);}
+p{margin:0 0 .8em 0;}
+ul,ol{margin:.3em 0 .9em 0; padding-left:1.3em;}
+li{margin-bottom:.3em;}
+
+/* ---------- minimal top accent bar ---------- */
+.top-accent-bar{
+  width:100%;height:5px;
+  background:linear-gradient(90deg,var(--primary) 0%,var(--primary) 55%,var(--gold) 100%);
+}
+
+/* ---------- App shell: sidebar + content ---------- */
+.app-shell{display:flex;align-items:flex-start;min-height:100vh;}
+
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  background:var(--primary-dark);
+  position:fixed;top:0;left:0;height:100vh;overflow-y:auto;
+  z-index:80;padding:20px 0 24px 0;
+  border-right:1px solid rgba(255,255,255,.06);
+}
+.sidebar-brand{
+  padding:6px 22px 18px 22px;margin-bottom:6px;
+  border-bottom:1px solid rgba(255,255,255,.09);
+}
+.sidebar-brand .eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:#9AA3C4;margin-bottom:5px;
+}
+.sidebar-brand .name{font-family:'Source Serif 4',serif;color:#fff;font-size:18px;font-weight:600;line-height:1.25;}
+.sidebar-nav{display:flex;flex-direction:column;gap:3px;padding:12px 12px 0 12px;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  background:none;border:none;border-left:3px solid transparent;
+  color:#B7BEDA;text-align:left;cursor:pointer;
+  padding:11px 12px;border-radius:0 10px 10px 0;
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
+  transition:background .15s,color .15s;width:100%;
+}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav-item .nav-icon{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-item .nav-icon svg{width:16px;height:16px;}
+.nav-item .nav-text{line-height:1.3;}
+.nav-item .nav-text .sub{display:block;font-size:10.5px;font-weight:500;color:#8891B3;margin-top:1px;}
+.nav-item.active{background:rgba(255,255,255,.09);color:#fff;}
+.nav-item.active .nav-text .sub{color:#C7CCE6;}
+
+/* per-tab active left-border + icon tint, matched to theme color */
+.nav-item[data-tab="mod1"] .nav-icon{background:var(--t-mod1);}
+.nav-item[data-tab="mod2"] .nav-icon{background:var(--t-mod2);}
+.nav-item[data-tab="mod3"] .nav-icon{background:var(--t-mod3);}
+.nav-item[data-tab="drugs"] .nav-icon{background:var(--t-drugs);}
+.nav-item[data-tab="priority"] .nav-icon{background:var(--t-priority);}
+.nav-item[data-tab="flash"] .nav-icon{background:var(--t-flash);}
+.nav-item[data-tab="mod1"].active{border-left-color:var(--t-mod1);}
+.nav-item[data-tab="mod2"].active{border-left-color:var(--t-mod2);}
+.nav-item[data-tab="mod3"].active{border-left-color:var(--t-mod3);}
+.nav-item[data-tab="drugs"].active{border-left-color:var(--t-drugs);}
+.nav-item[data-tab="priority"].active{border-left-color:var(--t-priority);}
+.nav-item[data-tab="flash"].active{border-left-color:var(--t-flash);}
+
+.content-area{margin-left:var(--sidebar-w);flex:1;min-width:0;width:100%;}
+
+@media (max-width:900px){
+  .app-shell{display:block;}
+  .sidebar{
+    position:static;width:100%;height:auto;
+    display:flex;flex-direction:row;overflow-x:auto;padding:10px 10px;
+    border-right:none;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .sidebar-brand{display:none;}
+  .sidebar-nav{flex-direction:row;padding:0;gap:6px;}
+  .nav-item{
+    flex-direction:column;text-align:center;min-width:96px;
+    border-left:none;border-bottom:3px solid transparent;border-radius:10px 10px 0 0;gap:6px;
+  }
+  .nav-item .nav-text .sub{display:none;}
+  .nav-item[data-tab="mod1"].active{border-bottom-color:var(--t-mod1);}
+  .nav-item[data-tab="mod2"].active{border-bottom-color:var(--t-mod2);}
+  .nav-item[data-tab="mod3"].active{border-bottom-color:var(--t-mod3);}
+  .nav-item[data-tab="drugs"].active{border-bottom-color:var(--t-drugs);}
+  .nav-item[data-tab="priority"].active{border-bottom-color:var(--t-priority);}
+  .nav-item[data-tab="flash"].active{border-bottom-color:var(--t-flash);}
+  .content-area{margin-left:0;}
+}
+
+/* ---------- Top banner (dark purple/blue) ---------- */
+header.top{
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+  position:relative;overflow:hidden;
+}
+header.top::before{
+  content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle, rgba(124,88,209,0.35), transparent 70%);
+  top:-160px;right:60px;pointer-events:none;
+}
+header.top::after{
+  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle, rgba(30,138,153,0.28), transparent 70%);
+  bottom:-130px;left:8%;pointer-events:none;
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:30px 32px 34px 32px;position:relative;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;
+}
+.brand-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:#B9A8EA;font-weight:600;margin-bottom:4px;
+}
+h1.title{font-size:28px;margin-bottom:2px;color:#fff;}
+.subtitle{color:#C6CBE6;font-size:14.5px;max-width:660px;}
+
+main{max-width:1180px;margin:0 auto;padding:30px 32px 80px 32px;}
+.panel{display:none;animation:fade .25s ease;}
+.panel.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* per-tab accent scoping - cascades to every element below that references var(--accent) */
+#mod1{--accent:var(--t-mod1);--accent-pale:var(--gold-pale);}
+#mod2{--accent:var(--t-mod2);--accent-pale:var(--blue-pale);}
+#mod3{--accent:var(--t-mod3);--accent-pale:var(--t-mod3-pale);}
+#drugs{--accent:var(--t-drugs);--accent-pale:var(--t-drugs-pale);}
+#priority{--accent:var(--t-priority);--accent-pale:var(--red-pale);}
+#flash{--accent:var(--t-flash);--accent-pale:var(--teal-pale);}
+
+/* module intro - flat, no glossy blobs; accent carried via left border + eyebrow */
+.mod-hero{
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+  color:#E9ECF6;border-radius:var(--radius);padding:26px 28px;margin-bottom:26px;
+  border-left:6px solid var(--accent, var(--gold));
+}
+.mod-hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent, #B9A8EA);font-weight:600;margin-bottom:6px;}
+.mod-hero h2{color:#fff;font-size:26px;margin-bottom:8px;}
+.mod-hero p{color:#D4D9EC;max-width:760px;margin-bottom:0;font-size:14.5px;}
+
+/* section blocks */
+section.block{margin-bottom:12px;}
+.block h3{
+  font-size:20px;border-bottom:2px solid var(--accent, var(--line));padding-bottom:8px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.block h3 .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;
+  background:var(--accent-pale, var(--primary-pale));color:var(--primary-dark);padding:3px 8px;border-radius:20px;
+  letter-spacing:.04em;
+}
+.block h4{font-size:16px;color:var(--ink);margin-top:18px;}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent, var(--line));
+  border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px;}
+th{
+  text-align:left;background:var(--accent-pale, var(--primary-pale));color:var(--primary-dark);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.04em;
+  padding:9px 10px;border-bottom:2px solid var(--accent, #C7CEE5);
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.data-table-wrap{overflow-x:auto;}
+
+/* callouts - distinct high-contrast colors so key info pops */
+.callout{border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14.5px;border-left:5px solid;}
+.callout.high{background:var(--red-pale);border-color:var(--red);}
+.callout.caution{background:var(--amber-pale);border-color:var(--amber);}
+.callout.info{background:var(--blue-pale);border-color:var(--blue);}
+.callout.tip{background:var(--green-pale);border-color:var(--green);}
+.callout .label{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em;display:block;margin-bottom:5px;
+}
+.callout.high .label{color:var(--red);}
+.callout.caution .label{color:var(--amber);}
+.callout.info .label{color:var(--blue);}
+.callout.tip .label{color:var(--green);}
+
+/* pill list */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.pill{background:var(--bg-alt);border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13px;font-family:'IBM Plex Mono',monospace;}
+
+/* checkpoint trigger button - inline, integrated after each topic */
+.cp-trigger{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent-pale, var(--gold-pale));color:var(--accent, var(--gold-dark));border:1.5px solid var(--accent, var(--gold));
+  padding:9px 16px;border-radius:9px;font-weight:700;font-size:13.5px;cursor:pointer;
+  margin:4px 0 30px 0;font-family:'Inter',sans-serif;transition:background .15s,color .15s;
+}
+.cp-trigger:hover{background:var(--accent, var(--gold));color:#fff;}
+.cp-trigger .badge{
+  background:var(--accent, var(--gold));color:#fff;border-radius:50%;width:18px;height:18px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-family:'IBM Plex Mono',monospace;
+}
+.cp-trigger:hover .badge{background:#fff;color:var(--accent, var(--gold-dark));}
+
+/* ---------- modal ---------- */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(32,42,51,.6);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:300;
+  backdrop-filter:blur(2px);
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:#fff;border-radius:16px;max-width:580px;width:100%;
+  max-height:88vh;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+.modal-head{
+  background:var(--primary-dark);color:#fff;padding:18px 22px 16px 22px;position:relative;
+}
+.modal-head .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#C3BCE8;margin-bottom:4px;}
+.modal-head h4{color:#fff;margin:0;font-size:18px;}
+.modal-close{
+  position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);border:none;color:#fff;
+  width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1;
+}
+.modal-close:hover{background:rgba(255,255,255,.24);}
+.modal-dots{display:flex;gap:6px;margin-top:12px;}
+.modal-dots .d{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.28);}
+.modal-dots .d.current{background:var(--gold);}
+.modal-dots .d.done{background:#C3BCE8;}
+.modal-body{padding:20px 22px;overflow-y:auto;flex:1;}
+.modal-body .q-count{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-faint);
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;
+}
+.modal-body .q-text{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:14px;}
+.modal-opt{
+  display:block;width:100%;text-align:left;background:var(--bg);
+  border:1.5px solid var(--line);color:var(--ink);border-radius:9px;
+  padding:11px 14px;margin-bottom:9px;cursor:pointer;font-size:14.5px;font-family:'Inter',sans-serif;
+  transition:border-color .15s,background .15s;
+}
+.modal-opt:hover:not(:disabled){border-color:var(--primary);}
+.modal-opt.correct{background:var(--green-pale);border-color:var(--green);color:var(--green);font-weight:600;}
+.modal-opt.incorrect{background:var(--red-pale);border-color:var(--red);color:var(--red);font-weight:600;}
+.modal-opt:disabled{cursor:default;}
+.modal-feedback{
+  background:var(--blue-pale);border-left:4px solid var(--blue);border-radius:8px;
+  padding:12px 14px;font-size:13.5px;color:var(--ink);margin-top:6px;display:none;
+}
+.modal-feedback.show{display:block;}
+.modal-nav{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:14px 22px;border-top:1px solid var(--line);background:var(--bg);
+}
+.modal-nav .side{display:flex;gap:8px;}
+.nav-btn{
+  background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);border-radius:8px;
+  padding:9px 15px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif;
+}
+.nav-btn:hover:not(:disabled){border-color:var(--primary);color:var(--primary-dark);}
+.nav-btn:disabled{opacity:.4;cursor:default;}
+.nav-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.nav-btn.primary:hover{background:var(--primary-dark);}
+.nav-btn.exit{background:var(--red-pale);border-color:var(--red);color:var(--red);}
+.nav-btn.exit:hover{background:var(--red);color:#fff;}
+
+/* flashcards */
+.fc-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.fc-filter{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 15px;
+  font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-soft);font-family:'Inter',sans-serif;
+}
+.fc-filter.active{background:var(--accent, var(--primary));border-color:var(--accent, var(--primary));color:#fff;}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.flashcard{perspective:1200px;height:170px;cursor:pointer;}
+.flashcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flashcard.flipped .inner{transform:rotateY(180deg);}
+.flashcard .face{
+  position:absolute;inset:0;border-radius:12px;padding:16px;
+  backface-visibility:hidden;display:flex;flex-direction:column;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.flashcard .front{background:var(--card);}
+.flashcard .back{background:var(--primary-dark);color:#F3E7ED;transform:rotateY(180deg);}
+.flashcard .cat{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-dark);margin-bottom:8px;}
+.flashcard .back .cat{color:var(--gold);}
+.flashcard .qtext{font-weight:600;font-size:14.5px;flex:1;overflow-y:auto;}
+.flashcard .atext{font-size:13.5px;flex:1;overflow-y:auto;}
+.flashcard .flip-hint{font-size:10.5px;color:var(--ink-faint);text-align:right;}
+.flashcard .back .flip-hint{color:#C3BCE8;text-align:right;}
+
+footer{
+  text-align:center;padding:30px 20px;color:var(--ink-faint);font-size:12.5px;
+  border-top:1px solid var(--line);margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="eyebrow">NRSG 3333</div>
+      <div class="name">Exam 1<br>Study Guide</div>
+    </div>
+    <nav class="sidebar-nav" id="tabNav">
+      <button class="nav-item active" data-tab="mod1">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="15" fill="#fff"/><path d="M12,-2 C16,4 16,8 12,11 C8,8 8,4 12,-2 Z" fill="#fff"/></svg></span>
+        <span class="nav-text">Module 1<span class="sub">Communication &amp; EOL</span></span>
+      </button>
+      <button class="nav-item" data-tab="mod2">
+        <span class="nav-icon"><svg viewBox="-12 -12 24 24"><path d="M0,7 C-9,-3 -17,2 -17,9 C-17,17 -7,23 0,29 C7,23 17,17 17,9 C17,2 9,-3 0,7 Z" fill="#fff" transform="translate(0,-13) scale(0.62)"/></svg></span>
+        <span class="nav-text">Module 2<span class="sub">Cardiac &amp; Neuro</span></span>
+      </button>
+      <button class="nav-item" data-tab="mod3">
+        <span class="nav-icon"><svg viewBox="-12 -12 24 24"><path d="M0,-11 C6,-3 10,2 10,7 C10,13.5 5.5,18 0,18 C-5.5,18 -10,13.5 -10,7 C-10,2 -6,-3 0,-11 Z" fill="#fff"/></svg></span>
+        <span class="nav-text">Module 3<span class="sub">IV Therapy</span></span>
+      </button>
+      <button class="nav-item" data-tab="drugs">
+        <span class="nav-icon"><svg viewBox="-12 -12 24 24"><rect x="-11" y="-6" width="22" height="12" rx="6" ry="6" fill="none" stroke="#fff" stroke-width="2"/><line x1="0" y1="-6" x2="0" y2="6" stroke="#fff" stroke-width="2"/></svg></span>
+        <span class="nav-text">Drug Guide<span class="sub">Medication reference</span></span>
+      </button>
+      <button class="nav-item" data-tab="priority">
+        <span class="nav-icon"><svg viewBox="-12 -12 24 24"><rect x="-1.6" y="-8" width="3.2" height="10" rx="1.6" fill="#fff"/><circle cx="0" cy="5.5" r="2" fill="#fff"/></svg></span>
+        <span class="nav-text">Priority<span class="sub">Interventions</span></span>
+      </button>
+      <button class="nav-item" data-tab="flash">
+        <span class="nav-icon"><svg viewBox="-12 -12 24 24"><rect x="-7" y="-9" width="14" height="10" rx="2" fill="#fff" opacity=".55"/><rect x="-8" y="-5" width="14" height="10" rx="2" fill="#fff"/></svg></span>
+        <span class="nav-text">Flash Cards<span class="sub">Quick review</span></span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+
+<header class="top">
+  <div class="top-accent-bar"></div>
+  <div class="header-inner">
+    <div>
+      <div class="brand-eyebrow">NRSG 3333 &middot; Comprehensive Assessment &amp; Advanced Nursing Skills</div>
+      <h1 class="title">NRSG 3333 - Exam 1 Study Guide</h1>
+      <div class="subtitle">Therapeutic Communication &amp; End-of-Life Care &middot; Cardiac &amp; Neurologic Assessment &middot; Peripheral IV Therapy. Click any <b>Checkpoint</b> button to test yourself on that topic.</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ MODULE 1 ============================================================ -->
+<section class="panel active" id="mod1">
+  <div class="mod-hero">
+    <div class="eyebrow">Module 1</div>
+    <h2>Therapeutic Communication &amp; End-of-Life Care</h2>
+    <p>Tanner's Clinical Judgment Model, SBAR handoffs, palliative vs. hospice care, the dying process, grief, and postmortem care.</p>
+  </div>
+
+  <section class="block">
+    <h3>Tanner's Clinical Judgment Model <span class="tag">4 phases</span></h3>
+    <p>A framework for how nurses think through patient situations. Applies directly to communication: each phase pairs with specific communication behaviors.</p>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Phase</th><th>What the nurse is doing</th><th>Communication technique</th></tr>
+      <tr><td><b>Noticing</b></td><td>Perceiving the situation; gathering the initial clinical picture</td><td>Open-ended questions, active observation &mdash; elicits full context and patient concerns</td></tr>
+      <tr><td><b>Interpreting</b></td><td>Developing a sufficient understanding to respond; making sense of the data</td><td>Teach-back, empathetic listening &mdash; checks understanding, builds trust</td></tr>
+      <tr><td><b>Responding</b></td><td>Deciding on and carrying out a course of action</td><td>Advocacy, collaborative goal-setting &mdash; empowers the patient, connects care to real-life needs</td></tr>
+      <tr><td><b>Reflecting</b></td><td>Reviewing the outcome and one's own performance</td><td>Debriefing, self-reflection &mdash; supports learning and future care improvement</td></tr>
+    </table>
+    </div>
+    <div class="callout tip">
+      <span class="label">Case in point</span>
+      A nurse noticing a patient's fatigue, diaphoresis, and exertional dyspnea (<span class="mono">BP 168/96, HR 102, SpO2 92%</span>) also interprets social determinants of health &mdash; low-income housing, cigarette use, occupational exposure &mdash; as contributors, not just the vital signs themselves. Responding means notifying the provider, arranging diagnostics (CXR, EKG, spirometry), and connecting the patient to social work. Reflecting means asking whether SDOH screening should happen earlier next time.
+    </div>
+    <button class="cp-trigger" data-cp="cp-tanner"><span class="badge">?</span> Checkpoint: Tanner's Model</button>
+  </section>
+
+  <section class="block">
+    <h3>SBAR &amp; Interprofessional Handoff</h3>
+    <p>SBAR structures critical information sharing between team members:</p>
+    <div class="pill-row">
+      <span class="pill"><b>S</b> Situation</span>
+      <span class="pill"><b>B</b> Background</span>
+      <span class="pill"><b>A</b> Assessment</span>
+      <span class="pill"><b>R</b> Recommendation</span>
+    </div>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Setting</th><th>Model</th><th>Purpose</th></tr>
+      <tr><td>Code, RRT</td><td>SBAR</td><td>Standardized crisis communication</td></tr>
+      <tr><td>Bedside handoff</td><td>Bedside Shift Report</td><td>Real-time, 2-way handoff involving the patient</td></tr>
+      <tr><td>EOL / Hospice</td><td>MOLST / POLST</td><td>Actionable medical orders reflecting patient goals of care</td></tr>
+    </table>
+    </div>
+    <button class="cp-trigger" data-cp="cp-sbar"><span class="badge">?</span> Checkpoint: SBAR</button>
+  </section>
+
+  <section class="block">
+    <h3>Palliative Care vs. Hospice Care</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Palliative Care</h4>
+        <ul>
+          <li>Can begin at <b>diagnosis</b>, alongside curative/life-prolonging treatment</li>
+          <li>Goal: improve quality of life; relieve pain and symptoms at <b>any stage</b> of serious illness</li>
+          <li>Interdisciplinary: physical, psychological, social, spiritual domains (National Consensus Project, 5 domains)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Hospice Care</h4>
+        <ul>
+          <li>Requires prognosis of <b>&le;6 months</b> if disease follows its natural course (physician certification)</li>
+          <li>Patient/family elects to <b>forgo curative treatment</b> for the terminal diagnosis</li>
+          <li>Covered under Medicare Hospice Benefit; interdisciplinary team; can be home-, facility-, or inpatient-based</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info">
+      <span class="label">Key distinction</span>
+      All hospice care is palliative, but not all palliative care is hospice. Palliative care does not require stopping curative treatment or a 6-month prognosis.
+    </div>
+    <button class="cp-trigger" data-cp="cp-pallhospice"><span class="badge">?</span> Checkpoint: Palliative vs. Hospice</button>
+  </section>
+
+  <section class="block">
+    <h3>The Dying Process &mdash; Signs by Timeframe</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Timeframe</th><th>Signs &amp; symptoms</th></tr>
+      <tr><td><b>Months before death</b></td><td>Withdrawal, decreased appetite, increased sleep, decreased communication</td></tr>
+      <tr><td><b>Weeks before death</b></td><td>Increasing weakness/fatigue, further appetite decline, cardiovascular &amp; skin changes (mottling), sleeping most of the time</td></tr>
+      <tr><td><b>Days before death</b></td><td>Increased pooling of secretions (&ldquo;death rattle&rdquo;), altered breathing patterns, mottled/cool extremities, decreased urine output</td></tr>
+      <tr><td><b>Hours before death</b></td><td>Mandibular (jaw) breathing, Cheyne-Stokes respirations, non-reactive/fixed pupils, extremities become cold and mottled</td></tr>
+    </table>
+    </div>
+    <button class="cp-trigger" data-cp="cp-dying"><span class="badge">?</span> Checkpoint: The Dying Process</button>
+  </section>
+
+  <section class="block">
+    <h3>Symptom Management at End of Life</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Pain</h4>
+        <p>Chronic, persistent pain from disease progression; opioid analgesics are the mainstay and should be dosed proactively/around the clock, not only PRN. Fear of &ldquo;addiction&rdquo; should not limit adequate dosing at EOL.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Dyspnea</h4>
+        <p>A subjective symptom &mdash; treat even without hypoxia. Opioids reduce the sensation of air hunger; anxiolytics may help; oxygen only if it improves comfort. Positioning (upright/high-Fowler's) and a fan on the face can help.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Anorexia / Cachexia</h4>
+        <p>Common and expected near EOL. Forcing food/fluids does not prolong life or comfort and can cause aspiration/distress. Educate families that decreased intake is part of the natural dying process, not "giving up."</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Terminal Delirium</h4>
+        <p>Fluctuating consciousness, agitation, or confusion common in final days. Reorient gently; avoid restraints; low-dose antipsychotics may be used; educate family this is part of the dying process, not unmanaged pain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>Grief &amp; Bereavement</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Type</th><th>Characteristic</th></tr>
+      <tr><td><b>Anticipatory</b></td><td>Occurs before the actual loss, while the patient is dying</td></tr>
+      <tr><td><b>Uncomplicated</b></td><td>Normal grief response; resolves with support over time</td></tr>
+      <tr><td><b>Complicated / Prolonged</b></td><td>Grief that persists, intensifies, or impairs functioning well beyond expected time</td></tr>
+      <tr><td><b>Disenfranchised</b></td><td>Grief that is not socially acknowledged or supported (e.g., miscarriage, stigmatized relationships/deaths)</td></tr>
+    </table>
+    </div>
+    <div class="callout tip">
+      <span class="label">Nurse self-care</span>
+      Repeated exposure to death/dying places nurses at risk for compassion fatigue and burnout. Debriefing, peer support, and setting realistic boundaries are protective self-care strategies emphasized in this module.
+    </div>
+    <button class="cp-trigger" data-cp="cp-grief"><span class="badge">?</span> Checkpoint: Grief &amp; Bereavement</button>
+  </section>
+
+  <section class="block">
+    <h3>Postmortem Care &mdash; Priority Sequence</h3>
+    <ol>
+      <li><b>Verify death</b> per policy (absence of respirations &amp; heartbeat); document date/time. Do not move the body until required notifications are complete.</li>
+      <li><b>Notify</b> the responsible provider for pronouncement; check for <b>organ donation/autopsy/medical examiner</b> orders <i>before</i> removing anything &mdash; these orders restrict what tubes/lines may be removed.</li>
+      <li>Offer the family privacy, time with the body, and the choice to assist with care.</li>
+      <li>Perform hand hygiene, don PPE (standard precautions still apply after death; use isolation precautions if the patient had an infectious disease).</li>
+      <li>Confirm ID band, inventory and document valuables, obtain family signature/receipt.</li>
+      <li><b>Position</b> the body supine, pillow under head, close eyes and mouth (rolled towel under chin), remove tubes/lines <i>if no autopsy/donation pending</i>, cleanse the body, replace dentures, dress per family wishes.</li>
+      <li>Apply ID tags (per facility protocol, often ankle + shroud), place in shroud (leave head/neck uncovered with pillow until family has visited).</li>
+      <li>Support the family: offer time alone, the option to touch/hold the patient, and grief resources.</li>
+    </ol>
+    <div class="callout high">
+      <span class="label">Do not forget</span>
+      If autopsy, organ donation, or a medicolegal (police) investigation is pending, do <b>not</b> remove IV lines, catheters, tubing, or dressings unless specifically directed &mdash; this can compromise evidence or organ viability.
+    </div>
+    <button class="cp-trigger" data-cp="cp-postmortem"><span class="badge">?</span> Checkpoint: Postmortem Care</button>
+  </section>
+</section>
+
+<!-- ============================================================ MODULE 2 ============================================================ -->
+<section class="panel" id="mod2">
+  <div class="mod-hero">
+    <div class="eyebrow">Module 2</div>
+    <h2>Cardiovascular, Peripheral Vascular &amp; Neurologic Assessment</h2>
+    <p>Heart sounds and murmurs, EKG fundamentals, arrhythmia recognition, antiarrhythmic therapy, and neurologic assessment including LOC, cranial nerves, and increased ICP.</p>
+  </div>
+
+  <section class="block">
+    <h3>Cardiac Cycle &amp; Heart Sounds</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">S1 ("lub")</h4>
+        <p>Closure of the <b>mitral &amp; tricuspid (AV) valves</b>; marks the start of systole. Loudest at the <b>apex</b> (mitral area).</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">S2 ("dub")</h4>
+        <p>Closure of the <b>aortic &amp; pulmonic (semilunar) valves</b>; marks the start of diastole. Loudest at the <b>base</b>.</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">S3 &mdash; "Ken-tuc-ky"</h4>
+        <p>Ventricular gallop, occurs just after S2. Best heard at the apex with the <b>bell</b>, patient in left lateral decubitus. Suggests volume overload / heart failure (may be normal in children, young adults, pregnancy).</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">S4 &mdash; "Ten-nes-see"</h4>
+        <p>Atrial gallop, occurs just before S1. Best heard at the apex with the <b>bell</b>. Suggests decreased ventricular compliance (chronic hypertension, LVH, ischemia, aortic stenosis).</p>
+      </div>
+    </div>
+    <button class="cp-trigger" data-cp="cp-heartsounds"><span class="badge">?</span> Checkpoint: Heart Sounds</button>
+  </section>
+
+  <section class="block">
+    <h3>Auscultation Landmarks</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Area</th><th>Location</th><th>Sound relationship</th></tr>
+      <tr><td>Aortic</td><td>2nd ICS, right sternal border</td><td>S2 &gt; S1</td></tr>
+      <tr><td>Pulmonic</td><td>2nd ICS, left sternal border</td><td>S2 &gt; S1</td></tr>
+      <tr><td>Erb's point</td><td>3rd ICS, left sternal border</td><td>S1 = S2</td></tr>
+      <tr><td>Tricuspid</td><td>4th ICS, left sternal border</td><td>S1 &gt; S2</td></tr>
+      <tr><td>Mitral (apex / PMI)</td><td>5th ICS, left midclavicular line</td><td>S1 &gt; S2</td></tr>
+    </table>
+    </div>
+    <p><b>Diaphragm</b> = high-pitched sounds (S1, S2, most murmurs). <b>Bell</b> = low-pitched sounds (S3, S4, mitral stenosis rumble).</p>
+  </section>
+
+  <section class="block">
+    <h3>Cardiac Murmurs</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Murmur</th><th>Timing / quality</th><th>Location / radiation</th></tr>
+      <tr><td>Aortic stenosis</td><td>Systolic, crescendo-decrescendo</td><td>Right upper sternal border &rarr; carotids</td></tr>
+      <tr><td>Mitral regurgitation</td><td>Holosystolic, blowing</td><td>Apex &rarr; axilla</td></tr>
+      <tr><td>Tricuspid regurgitation</td><td>Holosystolic, &uarr; with inspiration</td><td>Left lower sternal border</td></tr>
+      <tr><td>Aortic regurgitation</td><td>Early diastolic, high-pitched, blowing</td><td>Left sternal border</td></tr>
+      <tr><td>Mitral stenosis</td><td>Low-pitched, rumbling diastolic, opening snap</td><td>Apex</td></tr>
+      <tr><td>Innocent / flow murmur</td><td>Soft, short, systolic</td><td>Common in children, young adults, pregnancy, anemia, fever</td></tr>
+    </table>
+    </div>
+    <p>Murmurs graded <b>I&ndash;VI</b> (I = barely audible; IV+ = palpable thrill; VI = audible without stethoscope).</p>
+    <button class="cp-trigger" data-cp="cp-murmurs"><span class="badge">?</span> Checkpoint: Murmurs</button>
+  </section>
+
+  <section class="block">
+    <h3>Peripheral Vascular Assessment</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Pulse grading</h4>
+        <div class="pill-row">
+          <span class="pill">0 = absent</span><span class="pill">1+ = diminished</span><span class="pill">2+ = normal</span><span class="pill">3+ = increased</span><span class="pill">4+ = bounding</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Other findings</h4>
+        <ul>
+          <li>Capillary refill: normal &lt; 2 seconds</li>
+          <li>Peripheral edema graded 1+ to 4+ by pitting depth</li>
+          <li>JVD assessed with HOB at 30&ndash;45&deg; &mdash; suggests right heart failure/fluid overload</li>
+          <li>Carotid bruit &mdash; turbulent flow, arterial stenosis</li>
+        </ul>
+      </div>
+    </div>
+    <button class="cp-trigger" data-cp="cp-pv"><span class="badge">?</span> Checkpoint: Peripheral Vascular Assessment</button>
+  </section>
+
+  <section class="block">
+    <h3>EKG Fundamentals</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Waves &amp; intervals</h4>
+        <ul>
+          <li><b>P wave</b> &mdash; atrial depolarization</li>
+          <li><b>PR interval</b> &mdash; normal 0.12&ndash;0.20 sec (3&ndash;5 small boxes)</li>
+          <li><b>QRS complex</b> &mdash; ventricular depolarization; normal &lt; 0.12 sec (&lt; 3 small boxes)</li>
+          <li><b>ST segment</b> &mdash; elevation/depression suggests ischemia or infarction</li>
+          <li><b>T wave</b> &mdash; ventricular repolarization; inversion may indicate ischemia</li>
+          <li><b>QT interval</b> &mdash; prolonged QTc &gt; 450 ms (men) / &gt; 460 ms (women)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Systematic 8-step rhythm analysis (Chart 22-1)</h4>
+        <ol>
+          <li>Determine heart rate</li>
+          <li>Determine regularity (R-R interval)</li>
+          <li>Assess the P wave (present? one before each QRS?)</li>
+          <li>Determine PR interval &amp; consistency</li>
+          <li>Determine QRS duration &amp; shape</li>
+          <li>Identify the ST segment / any changes</li>
+          <li>Identify T wave shape</li>
+          <li>Calculate the QT interval and note artifact</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout tip">
+      <span class="label">Documentation rule</span>
+      IV catheters and other devices are recognized by color, but are always <b>documented and reported by size</b> (gauge/French), not color &mdash; color coding is not standardized enough to rely on for communication.
+    </div>
+    <button class="cp-trigger" data-cp="cp-ekgfund"><span class="badge">?</span> Checkpoint: EKG Fundamentals</button>
+  </section>
+
+  <section class="block">
+    <h3>12-Lead EKG Electrode Placement</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Limb leads</h4>
+        <div class="pill-row">
+          <span class="pill">RA &ndash; right arm (white)</span>
+          <span class="pill">LA &ndash; left arm (black)</span>
+          <span class="pill">RL &ndash; right leg (green)</span>
+          <span class="pill">LL &ndash; left leg (red)</span>
+        </div>
+        <p style="margin-top:8px;"><i>Mnemonic: "White on right, smoke (black) over fire (red), grass (green) under white."</i></p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Precordial (chest) leads</h4>
+        <ul>
+          <li><b>V1</b>: 4th ICS, right sternal border</li>
+          <li><b>V2</b>: 4th ICS, left sternal border</li>
+          <li><b>V3</b>: midway between V2 &amp; V4</li>
+          <li><b>V4</b>: 5th ICS, left midclavicular line</li>
+          <li><b>V5</b>: level with V4, left anterior axillary line</li>
+          <li><b>V6</b>: level with V4, left midaxillary line</li>
+        </ul>
+      </div>
+    </div>
+    <p>Patient supine, arms relaxed at sides, skin prepped (shave/alcohol wipe) for good contact. Common troubleshooting: wavy baseline &rarr; patient movement/loose electrode; 60 Hz interference &rarr; move cords away from electrical equipment.</p>
+    <button class="cp-trigger" data-cp="cp-12lead"><span class="badge">?</span> Checkpoint: 12-Lead Placement</button>
+  </section>
+
+  <section class="block">
+    <h3>Arrhythmia Recognition</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Rhythm</th><th>Key EKG characteristics</th><th>Priority management</th></tr>
+      <tr><td>Sinus bradycardia</td><td>Rate &lt; 60, regular, normal P-QRS-T</td><td>Treat only if symptomatic (atropine, pacing)</td></tr>
+      <tr><td>Sinus tachycardia</td><td>Rate &gt; 100, regular, normal P-QRS-T</td><td>Treat underlying cause (pain, fever, hypovolemia, anxiety)</td></tr>
+      <tr><td>Atrial fibrillation</td><td>Irregularly irregular, no distinct P waves, "fibrillatory" baseline</td><td>Rate/rhythm control, anticoagulation (stroke risk &mdash; CHA&#8322;DS&#8322;-VASc)</td></tr>
+      <tr><td>Atrial flutter</td><td>"Sawtooth" flutter waves, atrial rate 250&ndash;400</td><td>Rate control, anticoagulation, possible cardioversion</td></tr>
+      <tr><td>PVC</td><td>Wide, bizarre QRS occurring early, no preceding P wave</td><td>Usually benign if infrequent; treat if frequent/symptomatic or underlying MI</td></tr>
+      <tr><td>Ventricular tachycardia</td><td>Rate &gt;100, wide QRS, regular</td><td><b>Pulseless VT &rarr; defibrillate</b> (like VF); stable VT &rarr; antiarrhythmics/cardioversion</td></tr>
+      <tr><td>Ventricular fibrillation</td><td>Chaotic, no identifiable waveform, no cardiac output</td><td><b>Immediate defibrillation</b> + CPR/ACLS &mdash; medical emergency</td></tr>
+      <tr><td>Asystole</td><td>Flatline, no electrical activity</td><td>CPR + epinephrine per ACLS; <b>not a shockable rhythm</b></td></tr>
+      <tr><td>1st-degree AV block</td><td>PR interval &gt; 0.20 sec, constant</td><td>Usually benign, monitor</td></tr>
+      <tr><td>2nd-degree AV block, Type I (Wenckebach)</td><td>Progressive PR lengthening until a QRS is dropped</td><td>Monitor; treat if symptomatic</td></tr>
+      <tr><td>2nd-degree AV block, Type II</td><td>Constant PR interval with sudden dropped QRS</td><td>Higher risk of progressing to complete block &mdash; often needs pacing</td></tr>
+      <tr><td>3rd-degree (complete) AV block</td><td>No relationship between P waves and QRS; atria and ventricles beat independently</td><td>Usually requires a <b>pacemaker</b></td></tr>
+    </table>
+    </div>
+    <button class="cp-trigger" data-cp="cp-arrhythmia"><span class="badge">?</span> Checkpoint: Arrhythmia Recognition</button>
+  </section>
+
+  <section class="block">
+    <h3>Devices &amp; Procedures</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Cardioversion vs. Defibrillation</h4>
+        <p><b>Cardioversion</b>: synchronized shock timed to the R wave; used for organized rhythms with a pulse (e.g., unstable AFib/SVT) to avoid shocking during the vulnerable T wave.</p>
+        <p><b>Defibrillation</b>: unsynchronized shock; used for pulseless VT and VF (chaotic rhythms with no organized R wave to sync to).</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Pacemakers &amp; ICDs</h4>
+        <p><b>Pacemaker</b> delivers an electrical impulse to stimulate contraction &mdash; for symptomatic bradycardia/heart blocks.</p>
+        <p><b>ICD</b> continuously monitors for and automatically treats life-threatening tachyarrhythmias (VT/VF) with shocks/pacing.</p>
+      </div>
+    </div>
+    <button class="cp-trigger" data-cp="cp-devices"><span class="badge">?</span> Checkpoint: Cardioversion vs. Defibrillation</button>
+  </section>
+
+  <section class="block">
+    <h3>Neurologic Assessment</h3>
+    <h4>Level of Consciousness (LOC) &amp; Glasgow Coma Scale</h4>
+    <p>LOC is the earliest and most sensitive indicator of neurologic change. Assess arousal, orientation, and content of thought before moving to detailed motor/sensory testing.</p>
+    <div class="callout high">
+      <span class="label">GCS scoring</span>
+      Eye opening (4) + Verbal response (5) + Motor response (6) = 15 max. A score &le; 8 generally indicates coma and the need to protect the airway.
+    </div>
+    <h4>Cranial Nerves I&ndash;XII</h4>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>#</th><th>Nerve</th><th>Type</th><th>Function / quick test</th></tr>
+      <tr><td>I</td><td>Olfactory</td><td>Sensory</td><td>Smell &mdash; test each nostril separately</td></tr>
+      <tr><td>II</td><td>Optic</td><td>Sensory</td><td>Vision &mdash; visual acuity &amp; fields</td></tr>
+      <tr><td>III</td><td>Oculomotor</td><td>Motor</td><td>Pupil constriction, most eye movement, eyelid elevation</td></tr>
+      <tr><td>IV</td><td>Trochlear</td><td>Motor</td><td>Downward &amp; inward eye movement</td></tr>
+      <tr><td>V</td><td>Trigeminal</td><td>Both</td><td>Facial sensation; muscles of mastication (clench jaw)</td></tr>
+      <tr><td>VI</td><td>Abducens</td><td>Motor</td><td>Lateral eye movement</td></tr>
+      <tr><td>VII</td><td>Facial</td><td>Both</td><td>Facial expression; taste anterior 2/3 tongue</td></tr>
+      <tr><td>VIII</td><td>Acoustic (vestibulocochlear)</td><td>Sensory</td><td>Hearing and balance</td></tr>
+      <tr><td>IX</td><td>Glossopharyngeal</td><td>Both</td><td>Swallowing, gag reflex, taste posterior 1/3 tongue</td></tr>
+      <tr><td>X</td><td>Vagus</td><td>Both</td><td>Swallowing, speech, parasympathetic to viscera</td></tr>
+      <tr><td>XI</td><td>Accessory</td><td>Motor</td><td>Shoulder shrug (trapezius), head turn (SCM)</td></tr>
+      <tr><td>XII</td><td>Hypoglossal</td><td>Motor</td><td>Tongue movement &mdash; protrusion midline</td></tr>
+    </table>
+    </div>
+    <div class="callout tip"><span class="label">Mnemonic</span>"Oh Oh Oh, To Touch And Feel Very Good Velvet, AH!" (I&ndash;XII) &mdash; pair with "Some Say Marry Money But My Brother Says Big Brains Matter" for Sensory/Motor/Both.</div>
+    <button class="cp-trigger" data-cp="cp-cn"><span class="badge">?</span> Checkpoint: Cranial Nerves</button>
+  </section>
+
+  <section class="block">
+    <h3>Increased Intracranial Pressure (ICP)</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Early signs</h4>
+        <ul>
+          <li>Disorientation, restlessness, mental confusion, purposeless movements</li>
+          <li>Pupillary changes, impaired extraocular movements (CN II, III, IV, VI)</li>
+          <li>Weakness in one extremity or one side of the body (pyramidal tract compression)</li>
+          <li>Constant headache, worse with movement/straining</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Late signs (ominous)</h4>
+        <ul>
+          <li>LOC deteriorates to coma (GCS &le; 8)</li>
+          <li>Cushing's triad: &uarr; BP with widened pulse pressure, bradycardia, irregular respirations</li>
+          <li>Cheyne-Stokes or ataxic breathing</li>
+          <li>Projectile vomiting</li>
+          <li>Decorticate/decerebrate posturing &rarr; flaccidity</li>
+          <li>Loss of brainstem reflexes (pupillary, corneal, gag) &mdash; approaching death</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout high">
+      <span class="label">Priority nursing action</span>
+      Report early signs of increasing ICP immediately &mdash; waiting for late signs (Cushing's triad, posturing) means the window for intervention has significantly narrowed.
+    </div>
+    <button class="cp-trigger" data-cp="cp-icp"><span class="badge">?</span> Checkpoint: Increased ICP</button>
+  </section>
+
+  <section class="block">
+    <h3>Neuro Diagnostics</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Test</th><th>Purpose</th></tr>
+      <tr><td>CT scan</td><td>Rapid identification of bleed, mass, or structural lesion &mdash; first-line in acute neuro change</td></tr>
+      <tr><td>MRI</td><td>Detailed soft-tissue imaging; superior for ischemic stroke, tumors, demyelination</td></tr>
+      <tr><td>EEG</td><td>Records electrical activity of the brain &mdash; used for seizure disorders</td></tr>
+      <tr><td>Cerebral angiography</td><td>Visualizes cerebral blood vessels &mdash; aneurysm, AVM, stenosis</td></tr>
+      <tr><td>Lumbar puncture</td><td>CSF analysis &mdash; infection, subarachnoid hemorrhage (contraindicated with &uarr; ICP)</td></tr>
+    </table>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ MODULE 3 ============================================================ -->
+<section class="panel" id="mod3">
+  <div class="mod-hero">
+    <div class="eyebrow">Module 3</div>
+    <h2>Peripheral IV Therapy &amp; Fluid Balance</h2>
+    <p>Catheter selection, site selection, infusion therapy, complications, and IV fluid types.</p>
+  </div>
+
+  <section class="block">
+    <h3>IV Catheter Selection</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Color</th><th>Gauge</th><th>Max flow rate (mL/min)</th><th>Typical use</th></tr>
+      <tr><td>Yellow</td><td>24G</td><td>13</td><td>Fragile veins, pediatric/geriatric, small infusions</td></tr>
+      <tr><td>Blue</td><td>22G</td><td>31</td><td>General infusion, most adult medical patients</td></tr>
+      <tr><td>Pink</td><td>20G</td><td>67</td><td>Blood products, surgery, general use</td></tr>
+      <tr><td>Green</td><td>18G</td><td>103</td><td>Blood transfusion, rapid fluid resuscitation</td></tr>
+      <tr><td>Gray</td><td>16G</td><td>236</td><td>Trauma, large-volume rapid resuscitation</td></tr>
+      <tr><td>Orange</td><td>14G</td><td>270</td><td>Massive transfusion, trauma/surgery</td></tr>
+    </table>
+    </div>
+    <div class="callout caution">
+      <span class="label">Remember</span>
+      Document and report catheters by <b>gauge size</b>, not color &mdash; color coding conventions can vary by manufacturer.
+    </div>
+    <button class="cp-trigger" data-cp="cp-catheter"><span class="badge">?</span> Checkpoint: Catheter Selection</button>
+  </section>
+
+  <section class="block">
+    <h3>Site Selection &amp; Technique</h3>
+    <ul>
+      <li>Choose the most <b>distal</b> appropriate site first; avoid areas of flexion, prior IV sites, and the affected side after mastectomy/dialysis fistula/stroke paralysis.</li>
+      <li>Select catheter size based on the patient's age, condition, vein size, and prescribed therapy (e.g., blood needs an 18-20G minimum).</li>
+      <li>Maintain strict aseptic/no-touch technique for insertion and site care.</li>
+      <li>Use the "six rights" of medication administration for all IV medications/fluids: right patient, drug, dose, route, time, documentation.</li>
+      <li>Use two patient identifiers before any IV medication administration.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>IV Fluid Tonicity</h3>
+    <div class="grid3">
+      <div class="card">
+        <h4 style="margin-top:0;">Isotonic</h4>
+        <p>Same osmolality as plasma; expands intravascular volume without fluid shifts.</p>
+        <p><b>Examples:</b> 0.9% NS, Lactated Ringer's, D5W (isotonic in the bag, but acts hypotonic once dextrose is metabolized)</p>
+        <p><b>Watch for:</b> fluid volume overload, especially in heart failure/renal patients</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Hypotonic</h4>
+        <p>Lower osmolality than plasma; fluid shifts <b>into cells</b> (rehydrates the cell).</p>
+        <p><b>Examples:</b> 0.45% NS, 0.33% NS</p>
+        <p><b>Watch for:</b> cellular edema, worsening cerebral edema/&uarr;ICP &mdash; avoid in head injury/increased ICP</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Hypertonic</h4>
+        <p>Higher osmolality than plasma; pulls fluid <b>out of cells into vasculature</b>.</p>
+        <p><b>Examples:</b> 3% NS, D5NS, D5LR</p>
+        <p><b>Watch for:</b> intravascular volume overload, cellular dehydration; administer slowly, monitor closely (often needs central line for higher concentrations)</p>
+      </div>
+    </div>
+    <button class="cp-trigger" data-cp="cp-fluids"><span class="badge">?</span> Checkpoint: Fluid Tonicity</button>
+  </section>
+
+  <section class="block">
+    <h3>IV Therapy Complications</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Complication</th><th>Signs</th><th>Nursing action</th></tr>
+      <tr><td>Infiltration</td><td>Swelling, coolness, pallor at site; fluid leaking into tissue (non-vesicant fluid)</td><td>Stop infusion, remove catheter, elevate extremity, warm/cool compress per policy, restart elsewhere</td></tr>
+      <tr><td>Extravasation</td><td>Same as infiltration but caused by a <b>vesicant</b> (tissue-damaging) medication</td><td>Stop infusion immediately, leave catheter briefly to aspirate, notify provider &mdash; may need antidote</td></tr>
+      <tr><td>Phlebitis</td><td>Redness, warmth, tenderness/pain along the vein path, possibly a palpable cord</td><td>Discontinue IV, apply warm compress, restart at a different site; graded 0&ndash;4 by severity</td></tr>
+      <tr><td>Thrombophlebitis</td><td>Phlebitis + a palpable, tender clot in the vein</td><td>D/C IV, do not massage, notify provider, warm compress, monitor for embolism</td></tr>
+      <tr><td>Air embolism</td><td>Sudden dyspnea, chest pain, hypotension, "mill-wheel" murmur</td><td>Clamp the line, position patient <b>left lateral Trendelenburg</b>, give O2, notify provider immediately</td></tr>
+      <tr><td>Fluid overload</td><td>Dyspnea, crackles, JVD, edema, hypertension, bounding pulse</td><td>Slow/stop infusion, raise HOB, notify provider, monitor I&amp;O and lung sounds</td></tr>
+      <tr><td>Catheter-related infection / CLABSI</td><td>Redness, drainage, fever, elevated WBC</td><td>Remove catheter (culture tip if ordered), initiate site care/hand hygiene protocols, notify provider</td></tr>
+    </table>
+    </div>
+    <div class="callout high">
+      <span class="label">Grading scale (Infiltration &amp; Phlebitis)</span>
+      Both are commonly graded <b>0 (no symptoms) to 4 (severe)</b> based on skin appearance, pain, and circumference change &mdash; escalating grades require escalating intervention (site change, provider notification).
+    </div>
+    <button class="cp-trigger" data-cp="cp-complications"><span class="badge">?</span> Checkpoint: IV Complications</button>
+  </section>
+
+  <section class="block">
+    <h3>Documentation Requirements</h3>
+    <ul>
+      <li>Insertion site, gauge, number of attempts, and patient tolerance</li>
+      <li>Type of solution/medication, infusion rate, and any complications/interventions</li>
+      <li>Site assessment findings each shift and with any complaint</li>
+      <li>Date of tubing/dressing changes per facility policy</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h3>Quick ABG Interpretation (Tic-Tac-Toe Method)</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Step</th><th>Normal values</th></tr>
+      <tr><td>pH</td><td>7.35&ndash;7.45</td></tr>
+      <tr><td>PaCO&#8322; (respiratory)</td><td>35&ndash;45 mmHg</td></tr>
+      <tr><td>HCO&#8323; (metabolic)</td><td>22&ndash;26 mEq/L</td></tr>
+    </table>
+    </div>
+    <p>1) Is the pH acidotic (&lt;7.35) or alkalotic (&gt;7.45)? 2) Which value (CO2 or HCO3) matches the abnormal direction of the pH? That is the primary disorder. 3) Check the other value for compensation.</p>
+  </section>
+</section>
+
+<!-- ============================================================ DRUG GUIDE ============================================================ -->
+<section class="panel" id="drugs">
+  <div class="mod-hero">
+    <div class="eyebrow">Reference</div>
+    <h2>Drug Guide</h2>
+    <p>High-yield medication classes across all three modules.</p>
+  </div>
+
+  <section class="block">
+    <h3>Antiarrhythmic Medications (Vaughan Williams Classification)</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Class</th><th>Mechanism</th><th>Examples</th><th>Key nursing considerations</th></tr>
+      <tr><td><b>IA</b></td><td>Sodium channel blockade &mdash; slows conduction, prolongs repolarization</td><td>Procainamide, quinidine, disopyramide</td><td>Monitor QT interval &mdash; risk of torsades de pointes</td></tr>
+      <tr><td><b>IB</b></td><td>Sodium channel blockade &mdash; shortens repolarization</td><td>Lidocaine, mexiletine</td><td>Used for ventricular arrhythmias; monitor for CNS toxicity (confusion, seizures)</td></tr>
+      <tr><td><b>IC</b></td><td>Marked sodium channel blockade, slows conduction</td><td>Flecainide, propafenone</td><td>Avoid in structural heart disease &mdash; proarrhythmic risk</td></tr>
+      <tr><td><b>II</b></td><td>Beta-blockade &mdash; decreases automaticity/AV conduction</td><td>Metoprolol, esmolol, propranolol</td><td>Monitor HR/BP; avoid abrupt discontinuation; caution in asthma/heart block</td></tr>
+      <tr><td><b>III</b></td><td>Potassium channel blockade &mdash; prolongs repolarization</td><td>Amiodarone, sotalol</td><td>Amiodarone &mdash; monitor thyroid, liver, pulmonary function with long-term use; QT prolongation</td></tr>
+      <tr><td><b>IV</b></td><td>Calcium channel blockade &mdash; slows AV conduction</td><td>Diltiazem, verapamil</td><td>Monitor BP/HR; avoid in decompensated heart failure</td></tr>
+      <tr><td>Other</td><td>Slows AV node conduction</td><td>Adenosine</td><td>Extremely short half-life; give rapid IV push; warn patient of brief chest discomfort/asystole sensation</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>IV Fluids Quick Reference</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Type</th><th>Examples</th><th>Primary use</th><th>Caution</th></tr>
+      <tr><td>Isotonic</td><td>0.9% NS, Lactated Ringer's</td><td>Volume replacement (hemorrhage, dehydration, resuscitation)</td><td>Fluid overload in HF/renal disease</td></tr>
+      <tr><td>Hypotonic</td><td>0.45% NS</td><td>Cellular dehydration, DKA (after initial isotonic resuscitation)</td><td>Avoid in &uarr;ICP, burns, trauma &mdash; worsens cerebral/peripheral edema</td></tr>
+      <tr><td>Hypertonic</td><td>3% NS</td><td>Severe hyponatremia, cerebral edema</td><td>Give slowly via controlled infusion, monitor Na+ closely, central line often preferred</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>End-of-Life Symptom Management Medications</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Symptom</th><th>Medication class</th><th>Nursing considerations</th></tr>
+      <tr><td>Pain</td><td>Opioids (morphine, hydromorphone, fentanyl)</td><td>Dose around the clock, not just PRN; titrate to comfort; treat constipation prophylactically</td></tr>
+      <tr><td>Dyspnea</td><td>Opioids (low dose), anxiolytics</td><td>Reduces air hunger sensation; oxygen only if it improves comfort</td></tr>
+      <tr><td>Nausea</td><td>Antiemetics (ondansetron, haloperidol)</td><td>Address before it worsens oral intake/comfort</td></tr>
+      <tr><td>Terminal secretions ("death rattle")</td><td>Anticholinergics (glycopyrrolate, scopolamine)</td><td>Reposition patient; educate family this is not distressing to the patient</td></tr>
+      <tr><td>Anxiety / agitation / delirium</td><td>Benzodiazepines, low-dose antipsychotics</td><td>Use lowest effective dose; reorient gently first</td></tr>
+    </table>
+    </div>
+  </section>
+</section>
+
+<!-- ============================================================ PRIORITY INTERVENTIONS ============================================================ -->
+<section class="panel" id="priority">
+  <div class="mod-hero">
+    <div class="eyebrow">Reference</div>
+    <h2>Priority Interventions Guide</h2>
+    <p>What to do first, organized by clinical scenario.</p>
+  </div>
+
+  <section class="block">
+    <h3>Suspected Increased ICP</h3>
+    <ol>
+      <li>Recognize early signs (restlessness, confusion, pupillary change, headache) &mdash; do not wait for late signs</li>
+      <li>Elevate HOB 30&ndash;45&deg;, keep head/neck midline</li>
+      <li>Minimize stimulation, cluster care, avoid Valsalva/straining</li>
+      <li>Notify provider immediately of any deterioration in LOC or new focal deficit</li>
+      <li>Avoid hypotonic IV fluids; maintain normothermia and normal PaCO2</li>
+      <li>Prepare for emergent imaging (CT) and possible osmotic therapy (mannitol/hypertonic saline)</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h3>Lethal Arrhythmia Response</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;">Pulseless VT / VF</h4>
+        <ol>
+          <li>Confirm unresponsive, no pulse &rarr; start CPR</li>
+          <li><b>Defibrillate</b> as soon as available</li>
+          <li>Resume CPR immediately after shock; follow ACLS drug sequence (epinephrine, amiodarone/lidocaine)</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;">Symptomatic bradycardia / heart block</h4>
+        <ol>
+          <li>Assess for symptoms (hypotension, altered LOC, chest pain)</li>
+          <li>Atropine first-line</li>
+          <li>Prepare for transcutaneous pacing if atropine fails</li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout high">
+      <span class="label">Never forget</span>
+      Asystole and PEA are <b>not shockable</b> &mdash; treat with high-quality CPR and epinephrine per ACLS, not defibrillation.
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>IV Complication &mdash; Immediate Actions</h3>
+    <div class="data-table-wrap">
+    <table>
+      <tr><th>Situation</th><th>First action</th></tr>
+      <tr><td>Infiltration / extravasation</td><td>Stop the infusion immediately, do not flush</td></tr>
+      <tr><td>Suspected air embolism</td><td>Clamp tubing, place patient left side down in Trendelenburg, give O2</td></tr>
+      <tr><td>Signs of fluid overload</td><td>Slow the infusion, raise HOB, assess lung sounds, notify provider</td></tr>
+      <tr><td>Phlebitis/thrombophlebitis</td><td>Discontinue the IV at that site, do not massage the area</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3>End-of-Life Priorities</h3>
+    <ol>
+      <li>Comfort and dignity over curative measures once goals of care shift</li>
+      <li>Treat pain and dyspnea proactively, not reactively</li>
+      <li>Support family presence and decision-making; clarify code status/POLST</li>
+      <li>Recognize and prepare family for expected signs of the active dying process</li>
+      <li>Provide postmortem care per policy, respecting autopsy/organ donation restrictions</li>
+    </ol>
+  </section>
+</section>
+
+<!-- ============================================================ FLASHCARDS ============================================================ -->
+<section class="panel" id="flash">
+  <div class="mod-hero">
+    <div class="eyebrow">Review</div>
+    <h2>Flash Cards</h2>
+    <p>Click a card to flip it. Filter by topic to focus your review.</p>
+  </div>
+  <div class="fc-controls" id="fcControls"></div>
+  <div class="fc-grid" id="fcGrid"></div>
+</section>
+
+</main>
+
+<footer>
+  NRSG 3333 Exam 1 Study Guide &middot; Built from Module 1&ndash;3 course materials, Brunner &amp; Suddarth's Textbook of Medical-Surgical Nursing (15th ed.), and course learning outcomes.
+</footer>
+
+  </div>
+</div>
+
+<!-- ===================== CHECKPOINT MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="eyebrow">Checkpoint</div>
+      <h4 id="modalTitle">Topic</h4>
+      <div class="modal-dots" id="modalDots"></div>
+    </div>
+    <div class="modal-body">
+      <div class="q-count" id="modalCount">Question 1 of 1</div>
+      <div class="q-text" id="modalQText"></div>
+      <div id="modalOpts"></div>
+      <div class="modal-feedback" id="modalFeedback"></div>
+    </div>
+    <div class="modal-nav">
+      <div class="side">
+        <button class="nav-btn" id="modalPrev">&larr; Previous</button>
+        <button class="nav-btn primary" id="modalNext">Next &rarr;</button>
+      </div>
+      <button class="nav-btn exit" id="modalExit">Exit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== CHECKPOINT DATA (grouped by topic, shown via modal) ===================== */
+const checkpoints = {
+  "cp-tanner":{title:"Tanner's Model", qs:[
+    {q:"During which phase of Tanner's Model does a nurse use open-ended questions and active observation to elicit the full clinical picture?",
+      opts:["Noticing","Interpreting","Responding","Reflecting"], correct:0,
+      fb:"Noticing is the initial perceiving/data-gathering phase, where open-ended questions and observation elicit context and concerns."},
+    {q:"A nurse debriefs with the care team after a difficult patient encounter to consider what could be improved next time. This is which phase?",
+      opts:["Noticing","Interpreting","Responding","Reflecting"], correct:3,
+      fb:"Reflecting involves reviewing the outcome and one's own performance to support learning and future care improvement."},
+    {q:"A nurse combines a patient's vital signs with contextual factors like inability to afford medications to conclude the patient is at risk for decompensation. This is which phase?",
+      opts:["Noticing","Interpreting","Responding","Reflecting"], correct:1,
+      fb:"Interpreting involves developing a sufficient understanding of the situation by making sense of both clinical and contextual data."}
+  ]},
+  "cp-sbar":{title:"SBAR", qs:[
+    {q:"Which SBAR component provides the patient's relevant history and context leading up to the current situation?",
+      opts:["Situation","Background","Assessment","Recommendation"], correct:1,
+      fb:"Background includes the patient's relevant history and context leading up to the current situation."},
+    {q:"Which SBAR component includes the nurse's recommendation for next steps?",
+      opts:["Situation","Background","Assessment","Recommendation"], correct:3,
+      fb:"R = Recommendation, where the nurse states what they think should happen next."},
+    {q:"Which tool translates a patient's goals of care into actionable medical orders, particularly at end of life?",
+      opts:["SBAR","Bedside Shift Report","MOLST / POLST","Change-of-shift report"], correct:2,
+      fb:"MOLST/POLST forms translate patient goals of care into actionable medical orders, especially near end of life."}
+  ]},
+  "cp-pallhospice":{title:"Palliative vs. Hospice Care", qs:[
+    {q:"A patient with a terminal diagnosis is still receiving chemotherapy but also wants help managing pain and anxiety. This describes:",
+      opts:["Hospice care","Palliative care","Comfort care only","Curative care only"], correct:1,
+      fb:"Palliative care can be provided alongside curative or life-prolonging treatment at any stage of serious illness — it does not require stopping treatment."},
+    {q:"Which is generally a criterion for hospice eligibility?",
+      opts:["Prognosis of 6 months or less if disease runs its natural course","Patient must be over age 65","Patient must be hospitalized","Diagnosis of cancer only"], correct:0,
+      fb:"Hospice requires physician certification of a prognosis of ≤6 months, and election to forgo curative treatment for the terminal diagnosis."},
+    {q:"How is hospice care most commonly funded in the United States?",
+      opts:["The Medicare Hospice Benefit","Entirely out-of-pocket payment","Only through private life insurance","It is never covered by insurance"], correct:0,
+      fb:"Hospice care is commonly covered under the Medicare Hospice Benefit for patients who meet eligibility criteria."}
+  ]},
+  "cp-dying":{title:"The Dying Process", qs:[
+    {q:"Increasing weakness/fatigue, further appetite decline, and skin mottling are most typical of which timeframe before death?",
+      opts:["Months before death","Weeks before death","Days before death","Hours before death"], correct:1,
+      fb:"Weeks before death, patients typically show increasing weakness/fatigue, further appetite decline, and cardiovascular/skin changes such as mottling."},
+    {q:"Increased pooling of oral secretions producing a 'death rattle' is most characteristic of which timeframe?",
+      opts:["Months before death","Weeks before death","Days before death","Hours before death"], correct:2,
+      fb:"The 'death rattle' from pooled secretions is a sign typically seen in the final days before death."},
+    {q:"Mandibular (jaw) breathing and non-reactive pupils are most consistent with which timeframe before death?",
+      opts:["Months before death","Weeks before death","Days before death","Hours before death"], correct:3,
+      fb:"Mandibular breathing, Cheyne-Stokes respirations, and fixed pupils are signs seen in the final hours of life."}
+  ]},
+  "cp-grief":{title:"Grief & Bereavement", qs:[
+    {q:"A spouse begins grieving the eventual loss of their partner while the partner is still alive and actively dying. This is an example of:",
+      opts:["Anticipatory grief","Uncomplicated grief","Complicated grief","Disenfranchised grief"], correct:0,
+      fb:"Anticipatory grief occurs before the actual loss, while the patient is still dying."},
+    {q:"Which type of grief persists, intensifies, or significantly impairs functioning well beyond the expected time frame?",
+      opts:["Anticipatory grief","Uncomplicated grief","Complicated / prolonged grief","Disenfranchised grief"], correct:2,
+      fb:"Complicated or prolonged grief persists, intensifies, or impairs functioning well beyond what would be expected."},
+    {q:"A family member's grief over a miscarriage is minimized by others because it is not widely socially recognized as a 'true' loss. This is an example of:",
+      opts:["Anticipatory grief","Uncomplicated grief","Complicated grief","Disenfranchised grief"], correct:3,
+      fb:"Disenfranchised grief is grief that isn't socially acknowledged or supported."}
+  ]},
+  "cp-postmortem":{title:"Postmortem Care", qs:[
+    {q:"What is the first priority before beginning postmortem care?",
+      opts:["Notify the family","Verify death per facility policy and document the time","Remove all tubes and lines","Contact the funeral home"], correct:1,
+      fb:"Verifying death per policy and documenting the date/time is the first priority before any other postmortem action."},
+    {q:"How should the body typically be positioned during postmortem care, absent a religious or cultural preference otherwise?",
+      opts:["Prone with arms crossed","Supine with a pillow under the head to slightly flex the neck","Left lateral decubitus","Trendelenburg position"], correct:1,
+      fb:"The body is typically positioned supine with a pillow under the head to slightly flex the neck and help close the jaw."},
+    {q:"An autopsy is pending on a patient who has just died. What should the nurse do with existing IV lines and tubes?",
+      opts:["Remove all lines and tubes immediately for dignity","Leave them in place unless directed otherwise","Cut all tubing flush with the skin","Ask the family to decide"], correct:1,
+      fb:"If autopsy, organ donation, or a medicolegal investigation is pending, lines/tubes should not be removed unless specifically directed — it can compromise evidence or organ viability."}
+  ]},
+  "cp-heartsounds":{title:"Heart Sounds", qs:[
+    {q:"S3 heart sound ('Ken-tuc-ky') is best heard using which technique?",
+      opts:["Diaphragm at the aortic area","Bell at the apex, patient supine","Bell at the apex, patient in left lateral decubitus","Diaphragm at Erb's point"], correct:2,
+      fb:"S3 and S4 are low-pitched sounds best heard with the bell at the apex (mitral area), with the patient positioned in left lateral decubitus."},
+    {q:"Which heart sound signals the beginning of systole?",
+      opts:["S1","S2","S3","S4"], correct:0,
+      fb:"S1 ('lub') is caused by closure of the mitral and tricuspid valves and marks the start of systole."},
+    {q:"S4 heart sound ('Ten-nes-see') is most associated with which condition?",
+      opts:["Volume overload / heart failure","Decreased ventricular compliance (e.g., long-standing hypertension)","A normal finding in all adults","Aortic regurgitation"], correct:1,
+      fb:"S4 suggests decreased ventricular compliance, often from chronic hypertension, ischemia, or left ventricular hypertrophy."}
+  ]},
+  "cp-murmurs":{title:"Cardiac Murmurs", qs:[
+    {q:"A crescendo-decrescendo systolic murmur heard at the right upper sternal border, radiating to the carotids, suggests:",
+      opts:["Mitral regurgitation","Aortic stenosis","Mitral stenosis","Tricuspid regurgitation"], correct:1,
+      fb:"Aortic stenosis produces a systolic, crescendo-decrescendo murmur at the right upper sternal border that radiates to the carotids."},
+    {q:"A holosystolic, blowing murmur heard at the apex that radiates to the axilla suggests:",
+      opts:["Aortic stenosis","Mitral regurgitation","Mitral stenosis","Aortic regurgitation"], correct:1,
+      fb:"Mitral regurgitation classically produces a holosystolic, blowing murmur at the apex radiating to the axilla."},
+    {q:"A murmur loud enough to be heard without a stethoscope touching the chest is graded:",
+      opts:["Grade I","Grade III","Grade VI","Grade II"], correct:2,
+      fb:"Murmurs are graded I (barely audible) through VI (audible without a stethoscope)."}
+  ]},
+  "cp-pv":{title:"Peripheral Vascular Assessment", qs:[
+    {q:"What is the normal capillary refill time?",
+      opts:["Less than 2 seconds","Less than 5 seconds","More than 3 seconds","There is no normal range"], correct:0,
+      fb:"Normal capillary refill is less than 2 seconds; delayed refill may suggest poor perfusion."},
+    {q:"Jugular venous distention (JVD) assessed with the head of bed at 30–45 degrees most suggests:",
+      opts:["Dehydration","Right heart failure or fluid overload","A normal finding in all patients","Arterial insufficiency"], correct:1,
+      fb:"JVD assessed at 30–45 degrees suggests right heart failure or fluid overload."},
+    {q:"A patient's radial pulse is difficult to obliterate and feels very strong. How would you grade it?",
+      opts:["0","1+","2+","4+ (bounding)"], correct:3,
+      fb:"A bounding pulse that's difficult to obliterate is graded 4+."}
+  ]},
+  "cp-ekgfund":{title:"EKG Fundamentals", qs:[
+    {q:"What is the normal PR interval?",
+      opts:["0.04–0.08 seconds","0.12–0.20 seconds","0.20–0.40 seconds","Greater than 0.40 seconds"], correct:1,
+      fb:"The normal PR interval is 0.12–0.20 seconds (3–5 small boxes)."},
+    {q:"A QRS complex duration of 0.14 seconds is:",
+      opts:["Normal","Abnormally prolonged","Abnormally shortened","Impossible to interpret"], correct:1,
+      fb:"Normal QRS duration is less than 0.12 seconds, so 0.14 seconds is abnormally prolonged."},
+    {q:"On the systematic 8-step EKG analysis, which step comes right after determining regularity?",
+      opts:["Assess the P wave","Calculate the QT interval","Identify the ST segment","Determine the QRS duration"], correct:0,
+      fb:"The sequence is: rate → regularity → P wave → PR interval → QRS duration/shape → ST segment → T wave → QT interval."}
+  ]},
+  "cp-12lead":{title:"12-Lead EKG Placement", qs:[
+    {q:"Per the limb lead color mnemonic, which color electrode is placed on the right arm?",
+      opts:["White","Black","Green","Red"], correct:0,
+      fb:"'White on right' — the white electrode goes on the right arm."},
+    {q:"Where is the V4 electrode placed?",
+      opts:["4th ICS, right sternal border","Midway between V2 and V4","5th ICS, left midclavicular line","5th ICS, left midaxillary line"], correct:2,
+      fb:"V4 is placed at the 5th intercostal space, left midclavicular line."},
+    {q:"Where is the V1 electrode placed?",
+      opts:["4th ICS, right sternal border","4th ICS, left sternal border","5th ICS, midclavicular line","2nd ICS, left sternal border"], correct:0,
+      fb:"V1 is placed at the 4th intercostal space, right sternal border."}
+  ]},
+  "cp-arrhythmia":{title:"Arrhythmia Recognition", qs:[
+    {q:"Which rhythm shows an irregularly irregular rhythm with no distinct P waves?",
+      opts:["Sinus tachycardia","Atrial fibrillation","1st-degree AV block","Ventricular tachycardia"], correct:1,
+      fb:"Atrial fibrillation is classically irregularly irregular with no distinct P waves (fibrillatory baseline)."},
+    {q:"A patient in pulseless ventricular tachycardia should be treated with:",
+      opts:["Synchronized cardioversion","Immediate defibrillation and CPR","Atropine","Observation only"], correct:1,
+      fb:"Pulseless VT is treated like VF — immediate (unsynchronized) defibrillation plus CPR/ACLS."},
+    {q:"Which AV block shows a constant PR interval with a QRS that is suddenly dropped, without progressive lengthening?",
+      opts:["1st-degree AV block","2nd-degree Type I (Wenckebach)","2nd-degree Type II","3rd-degree (complete) block"], correct:2,
+      fb:"2nd-degree Type II shows a constant PR interval with sudden, unpredictable dropped QRS complexes — higher risk of progressing to complete block."}
+  ]},
+  "cp-devices":{title:"Cardioversion vs. Defibrillation", qs:[
+    {q:"A hemodynamically stable patient with SVT should receive:",
+      opts:["Unsynchronized defibrillation","Synchronized cardioversion","Epinephrine only","No treatment needed"], correct:1,
+      fb:"Stable, organized rhythms with a pulse are treated with synchronized cardioversion, timed to avoid the vulnerable T wave."},
+    {q:"What is the primary purpose of an implantable cardioverter-defibrillator (ICD)?",
+      opts:["To pace the heart only during bradycardia","To continuously monitor for and automatically treat life-threatening tachyarrhythmias","To replace the need for antiarrhythmic medications entirely","To continuously measure blood pressure"], correct:1,
+      fb:"An ICD continuously monitors for life-threatening tachyarrhythmias (VT/VF) and automatically delivers pacing or shocks to treat them."},
+    {q:"A pacemaker is most commonly indicated for which condition?",
+      opts:["Atrial fibrillation with rapid ventricular response","Symptomatic bradycardia or high-grade heart block","Sinus tachycardia","Frequent PVCs"], correct:1,
+      fb:"Pacemakers deliver an electrical impulse to stimulate contraction, used for symptomatic bradycardia or heart blocks."}
+  ]},
+  "cp-cn":{title:"Cranial Nerves", qs:[
+    {q:"Which cranial nerve is responsible for vision?",
+      opts:["CN I (Olfactory)","CN II (Optic)","CN III (Oculomotor)","CN VIII (Acoustic)"], correct:1,
+      fb:"CN II (Optic) is responsible for vision, tested via visual acuity and visual fields."},
+    {q:"Testing a patient's ability to smile, raise their eyebrows, and puff out their cheeks primarily assesses which cranial nerve?",
+      opts:["CN V (Trigeminal)","CN VII (Facial)","CN XI (Accessory)","CN XII (Hypoglossal)"], correct:1,
+      fb:"CN VII (Facial) controls the muscles of facial expression."},
+    {q:"Which cranial nerve tests the gag reflex and swallowing along with CN X?",
+      opts:["CN VII (Facial)","CN VIII (Acoustic)","CN IX (Glossopharyngeal)","CN XI (Accessory)"], correct:2,
+      fb:"CN IX (glossopharyngeal) works with CN X (vagus) to control swallowing and the gag reflex."}
+  ]},
+  "cp-icp":{title:"Increased ICP", qs:[
+    {q:"Which is an EARLY sign of increasing ICP?",
+      opts:["Cushing's triad","Restlessness and mental confusion","Decorticate posturing","Loss of brainstem reflexes"], correct:1,
+      fb:"Restlessness, disorientation, and mental confusion are early signs because cognitive brain cells are very sensitive to decreased oxygenation."},
+    {q:"Cushing's triad consists of bradycardia, irregular respirations, and:",
+      opts:["Hypotension","Widened pulse pressure with increased BP","Tachycardia","Fever only"], correct:1,
+      fb:"Cushing's triad = increased BP with widened pulse pressure, bradycardia, and irregular respirations — a late, ominous sign of increased ICP."},
+    {q:"Decorticate or decerebrate posturing in a patient with increased ICP indicates:",
+      opts:["An early, reversible sign","A late, ominous sign as pressure on the brain stem increases","A normal variant","A sign of improvement"], correct:1,
+      fb:"Decorticate/decerebrate posturing is a late, ominous sign that develops as pressure on the brain stem increases."}
+  ]},
+  "cp-catheter":{title:"IV Catheter Selection", qs:[
+    {q:"Which catheter gauge is most appropriate for an elderly patient with small, fragile veins receiving a routine infusion?",
+      opts:["14G Orange","16G Gray","24G Yellow","18G Green"], correct:2,
+      fb:"Smaller gauges like 24G (yellow) are preferred for fragile or small veins, such as in elderly or pediatric patients."},
+    {q:"How should a nurse document an inserted IV catheter?",
+      opts:["By color only","By gauge size, not color","By brand name","Documentation of catheter type is not necessary"], correct:1,
+      fb:"IV catheters should always be documented and reported by gauge size, not color, since color coding can vary by manufacturer."},
+    {q:"Which IV catheter gauge/color is most appropriate for a rapid blood transfusion in an emergency?",
+      opts:["24G Yellow","22G Blue","18G Green","20G Pink"], correct:2,
+      fb:"18G (green) or larger is typically preferred for blood products and rapid resuscitation due to higher flow rates."}
+  ]},
+  "cp-fluids":{title:"IV Fluid Tonicity", qs:[
+    {q:"A hypotonic solution like 0.45% NS should generally be AVOIDED in patients with:",
+      opts:["Diabetic ketoacidosis (after initial resuscitation)","Increased intracranial pressure","Cellular dehydration","Hypernatremia"], correct:1,
+      fb:"Hypotonic solutions shift fluid into cells and can worsen cerebral edema in patients with increased ICP."},
+    {q:"3% Normal Saline is an example of which type of IV solution?",
+      opts:["Isotonic","Hypotonic","Hypertonic","Colloid"], correct:2,
+      fb:"3% NS is hypertonic — it pulls fluid out of cells into the vascular space and must be given cautiously with close monitoring."},
+    {q:"Which of the following is an isotonic IV fluid?",
+      opts:["0.45% NS","3% NS","0.9% Normal Saline","D5 with 0.45% NS"], correct:2,
+      fb:"0.9% Normal Saline (along with Lactated Ringer's) is isotonic, matching plasma osmolality without causing major fluid shifts."}
+  ]},
+  "cp-complications":{title:"IV Complications", qs:[
+    {q:"What is the key difference between infiltration and extravasation?",
+      opts:["Infiltration involves a vesicant medication, extravasation does not","Extravasation involves a vesicant (tissue-damaging) medication, infiltration does not","They are the same complication with different names","Infiltration only occurs with central lines"], correct:1,
+      fb:"Extravasation specifically involves a vesicant medication leaking into tissue, which can cause significant tissue damage; infiltration involves non-vesicant fluid."},
+    {q:"A patient on an IV infusion suddenly develops dyspnea, chest pain, and a 'mill-wheel' murmur. The nurse should first:",
+      opts:["Increase the infusion rate","Clamp the tubing and position the patient left lateral Trendelenburg","Apply a warm compress","Elevate the extremity"], correct:1,
+      fb:"These are signs of air embolism — clamp the tubing, position the patient left side down in Trendelenburg, give oxygen, and notify the provider immediately."},
+    {q:"Redness, warmth, and tenderness along the path of a vein, with no fluid leaking into surrounding tissue, most suggests:",
+      opts:["Infiltration","Extravasation","Phlebitis","Air embolism"], correct:2,
+      fb:"Phlebitis presents with redness, warmth, and tenderness along the vein, possibly with a palpable cord, without fluid leaking into the surrounding tissue."}
+  ]}
+};
+
+/* ===================== TABS ===================== */
+const tabButtons = document.querySelectorAll('.nav-item');
+const panels = document.querySelectorAll('.panel');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ===================== CHECKPOINT MODAL LOGIC ===================== */
+const overlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalDots = document.getElementById('modalDots');
+const modalCount = document.getElementById('modalCount');
+const modalQText = document.getElementById('modalQText');
+const modalOpts = document.getElementById('modalOpts');
+const modalFeedback = document.getElementById('modalFeedback');
+const modalPrev = document.getElementById('modalPrev');
+const modalNext = document.getElementById('modalNext');
+const modalExit = document.getElementById('modalExit');
+const modalClose = document.getElementById('modalClose');
+
+let activeCP = null;
+let activeIndex = 0;
+let answeredThisOpen = {}; // resets each time modal opens; not persisted anywhere
+
+function openCheckpoint(key){
+  activeCP = checkpoints[key];
+  activeIndex = 0;
+  answeredThisOpen = {};
+  modalTitle.textContent = activeCP.title;
+  renderDots();
+  renderQuestion();
+  overlay.classList.add('open');
+}
+
+function renderDots(){
+  modalDots.innerHTML = '';
+  activeCP.qs.forEach((_, i)=>{
+    const d = document.createElement('span');
+    d.className = 'd' + (i===activeIndex ? ' current' : (answeredThisOpen[i]!==undefined ? ' done' : ''));
+    modalDots.appendChild(d);
+  });
+}
+
+function renderQuestion(){
+  const total = activeCP.qs.length;
+  const qd = activeCP.qs[activeIndex];
+  modalCount.textContent = 'Question ' + (activeIndex+1) + ' of ' + total;
+  modalQText.textContent = qd.q;
+  modalOpts.innerHTML = '';
+  modalFeedback.classList.remove('show');
+  modalFeedback.textContent = qd.fb;
+
+  const alreadyAnswered = answeredThisOpen[activeIndex];
+
+  qd.opts.forEach((optText, oi)=>{
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    b.textContent = optText;
+    if(alreadyAnswered !== undefined){
+      b.disabled = true;
+      if(oi === qd.correct) b.classList.add('correct');
+      else if(oi === alreadyAnswered) b.classList.add('incorrect');
+      modalFeedback.classList.add('show');
+    }
+    b.addEventListener('click', ()=>{
+      if(answeredThisOpen[activeIndex] !== undefined) return;
+      answeredThisOpen[activeIndex] = oi;
+      renderQuestion();
+      renderDots();
+    });
+    modalOpts.appendChild(b);
+  });
+
+  modalPrev.disabled = activeIndex === 0;
+  modalNext.disabled = activeIndex === total - 1;
+  renderDots();
+}
+
+modalPrev.addEventListener('click', ()=>{
+  if(activeIndex > 0){ activeIndex--; renderQuestion(); }
+});
+modalNext.addEventListener('click', ()=>{
+  if(activeIndex < activeCP.qs.length - 1){ activeIndex++; renderQuestion(); }
+});
+function closeModal(){
+  overlay.classList.remove('open');
+  activeCP = null;
+}
+modalExit.addEventListener('click', closeModal);
+modalClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && overlay.classList.contains('open')) closeModal(); });
+
+document.querySelectorAll('.cp-trigger').forEach(btn=>{
+  btn.addEventListener('click', ()=> openCheckpoint(btn.dataset.cp));
+});
+
+/* ===================== FLASHCARDS ===================== */
+const flashcardData = [
+  {cat:"Communication", q:"What are the 4 phases of Tanner's Clinical Judgment Model?", a:"Noticing, Interpreting, Responding, Reflecting."},
+  {cat:"Communication", q:"What does SBAR stand for?", a:"Situation, Background, Assessment, Recommendation."},
+  {cat:"End-of-Life", q:"Difference between palliative care and hospice?", a:"Palliative care can start at diagnosis alongside curative treatment; hospice requires a ≤6-month prognosis and forgoing curative treatment."},
+  {cat:"End-of-Life", q:"What are hours-before-death signs?", a:"Mandibular (jaw) breathing, Cheyne-Stokes respirations, fixed/non-reactive pupils, cold mottled extremities."},
+  {cat:"End-of-Life", q:"What is disenfranchised grief?", a:"Grief that is not openly acknowledged, socially sanctioned, or publicly supported."},
+  {cat:"End-of-Life", q:"Priority before removing tubes/lines in postmortem care?", a:"Confirm there is no pending autopsy, organ donation, or medicolegal investigation — these may restrict what can be removed."},
+  {cat:"Cardiac", q:"What causes S1?", a:"Closure of the mitral and tricuspid (AV) valves — marks the start of systole."},
+  {cat:"Cardiac", q:"What causes S2?", a:"Closure of the aortic and pulmonic (semilunar) valves — marks the start of diastole."},
+  {cat:"Cardiac", q:"S3 gallop is associated with?", a:"Volume overload / heart failure (Ken-tuc-ky rhythm); may be normal in children/pregnancy."},
+  {cat:"Cardiac", q:"S4 gallop is associated with?", a:"Decreased ventricular compliance — hypertension, LVH, ischemia (Ten-nes-see rhythm)."},
+  {cat:"Cardiac", q:"Where is the PMI/apex normally located?", a:"5th intercostal space, left midclavicular line."},
+  {cat:"Cardiac", q:"Mitral regurgitation murmur description?", a:"Holosystolic, blowing, heard at the apex, radiates to the axilla."},
+  {cat:"Cardiac", q:"Aortic stenosis murmur description?", a:"Systolic, crescendo-decrescendo, right upper sternal border, radiates to carotids."},
+  {cat:"Cardiac", q:"Normal PR interval?", a:"0.12–0.20 seconds (3–5 small boxes)."},
+  {cat:"Cardiac", q:"Normal QRS duration?", a:"Less than 0.12 seconds (less than 3 small boxes)."},
+  {cat:"Cardiac", q:"V1 and V2 electrode placement?", a:"V1: 4th ICS right sternal border. V2: 4th ICS left sternal border."},
+  {cat:"Cardiac", q:"Limb lead color mnemonic?", a:"White on right, smoke (black) over fire (red), grass (green) under white."},
+  {cat:"Cardiac", q:"EKG finding in atrial fibrillation?", a:"Irregularly irregular rhythm, no distinct P waves, fibrillatory baseline."},
+  {cat:"Cardiac", q:"Treatment for pulseless VT or VF?", a:"Immediate (unsynchronized) defibrillation plus CPR/ACLS."},
+  {cat:"Cardiac", q:"Is asystole a shockable rhythm?", a:"No — treat with CPR and epinephrine per ACLS, not defibrillation."},
+  {cat:"Cardiac", q:"Cardioversion vs. defibrillation?", a:"Cardioversion is synchronized to the R wave for organized rhythms with a pulse; defibrillation is unsynchronized for pulseless VT/VF."},
+  {cat:"Cardiac", q:"Class II antiarrhythmics?", a:"Beta-blockers (metoprolol, esmolol) — decrease automaticity and AV conduction."},
+  {cat:"Cardiac", q:"Class IV antiarrhythmics?", a:"Calcium channel blockers (diltiazem, verapamil) — slow AV conduction."},
+  {cat:"Cardiac", q:"Key monitoring concern with amiodarone?", a:"Thyroid, liver, and pulmonary function with long-term use; QT prolongation."},
+  {cat:"Neuro", q:"Glasgow Coma Scale components and max score?", a:"Eye opening (4) + Verbal (5) + Motor (6) = 15 max; ≤8 suggests coma."},
+  {cat:"Neuro", q:"CN III, IV, VI control what?", a:"Eye movement and pupillary response (oculomotor, trochlear, abducens)."},
+  {cat:"Neuro", q:"CN IX and X together control?", a:"Swallowing and the gag reflex."},
+  {cat:"Neuro", q:"Early signs of increased ICP?", a:"Restlessness, disorientation, mental confusion, pupillary changes, headache worse with straining."},
+  {cat:"Neuro", q:"Cushing's triad components?", a:"Increased BP with widened pulse pressure, bradycardia, irregular respirations."},
+  {cat:"Neuro", q:"Late/ominous sign of increased ICP involving posture?", a:"Decorticate or decerebrate posturing, progressing to bilateral flaccidity."},
+  {cat:"Neuro", q:"First-line imaging for acute neuro change?", a:"CT scan — rapid identification of bleed or structural lesion."},
+  {cat:"IV Therapy", q:"IV documentation rule for catheters?", a:"Always document and report by gauge size, not color."},
+  {cat:"IV Therapy", q:"Which gauge for rapid blood transfusion?", a:"18G (green) or larger."},
+  {cat:"IV Therapy", q:"Isotonic IV fluid examples?", a:"0.9% Normal Saline, Lactated Ringer's."},
+  {cat:"IV Therapy", q:"Hypotonic solution caution?", a:"Avoid in increased ICP, burns, and trauma — worsens cellular/cerebral edema."},
+  {cat:"IV Therapy", q:"Hypertonic solution example and use?", a:"3% NS — for severe hyponatremia or cerebral edema; give slowly, monitor closely."},
+  {cat:"IV Therapy", q:"Infiltration vs. extravasation?", a:"Infiltration = non-vesicant fluid leaks into tissue; extravasation = a vesicant (damaging) medication leaks into tissue."},
+  {cat:"IV Therapy", q:"First action for suspected air embolism?", a:"Clamp the tubing, position patient left lateral Trendelenburg, give oxygen, notify provider."},
+  {cat:"IV Therapy", q:"Signs of phlebitis?", a:"Redness, warmth, tenderness along the vein, possibly a palpable cord."},
+  {cat:"IV Therapy", q:"The 'six rights' of medication administration?", a:"Right patient, drug, dose, route, time, documentation."}
+];
+
+const categories = ["All", ...new Set(flashcardData.map(c=>c.cat))];
+const fcControls = document.getElementById('fcControls');
+const fcGrid = document.getElementById('fcGrid');
+let activeCat = "All";
+
+categories.forEach(cat=>{
+  const b = document.createElement('button');
+  b.className = 'fc-filter' + (cat==="All" ? ' active' : '');
+  b.textContent = cat;
+  b.addEventListener('click', ()=>{
+    activeCat = cat;
+    document.querySelectorAll('.fc-filter').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderFlashcards();
+  });
+  fcControls.appendChild(b);
+});
+
+function renderFlashcards(){
+  fcGrid.innerHTML = '';
+  const filtered = activeCat === "All" ? flashcardData : flashcardData.filter(c=>c.cat===activeCat);
+  filtered.forEach(card=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'flashcard';
+    wrap.innerHTML = `
+      <div class="inner">
+        <div class="face front">
+          <div class="cat">${card.cat}</div>
+          <div class="qtext">${card.q}</div>
+          <div class="flip-hint">Tap to flip &rarr;</div>
+        </div>
+        <div class="face back">
+          <div class="cat">Answer</div>
+          <div class="atext">${card.a}</div>
+          <div class="flip-hint">&larr; Tap to flip back</div>
+        </div>
+      </div>`;
+    wrap.addEventListener('click', ()=>wrap.classList.toggle('flipped'));
+    fcGrid.appendChild(wrap);
+  });
+}
+renderFlashcards();
+</script>
+</body>
+</html>
